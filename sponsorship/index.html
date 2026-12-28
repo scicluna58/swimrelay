@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sponsorship - The Great Sunny Coast Swim Relay</title>
+<meta name="description" content="The Great Sunny Coast Swim Relay - Noosa Heads to Caloundra 2027. Log your relay swims, see the swimmer report and sponsorship.">
+<meta name="theme-color" content="#174A6E">
+<meta name="apple-mobile-web-app-title" content="Swim Relay">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+html,body{margin:0;padding:0;height:100%;background:#fff;overflow:hidden}
+#app{position:fixed;top:0;left:0;width:100%;height:100%;height:100dvh;border:0;display:block}
+#wait{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:16px Arial,sans-serif;color:#174A6E}
+</style>
+</head>
+<body>
+<div id="wait">Loading the Swim Relay…</div>
+<iframe id="app" title="The Great Sunny Coast Swim Relay" allow="clipboard-write"></iframe>
+<script src="/config.js"></script>
+<script>
+(function(){
+  var page = "sponsorship";
+  var f = document.getElementById("app");
+  if (!window.EXEC_URL || EXEC_URL.indexOf("/exec") < 0) {
+    document.getElementById("wait").textContent = "Setup needed: put the web-app URL in config.js";
+    return;
+  }
+  f.onload = function(){ var w=document.getElementById("wait"); if(w) w.remove(); };
+  f.src = EXEC_URL + (page ? "?page=" + page : "");
+})();
+</script>
+</body>
+</html>
